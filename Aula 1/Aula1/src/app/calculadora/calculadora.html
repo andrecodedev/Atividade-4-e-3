@@ -1,0 +1,12 @@
+<label class="form-label">Num 1</label>
+<input type="number" class="form-control" [(ngModel)]="num1" />
+<label class="form-label">Num 2</label>
+<input type="number" class="form-control" [(ngModel)]="num2" />
+<select class="form-control" [(ngModel)]="operacao">
+    <option value="soma">Soma</option>
+    <option value="subtracao">Subtração</option>
+    <option value="multiplicacao">Multiplicação</option>
+    <option value="divisao">Divisão</option>
+</select>
+<button class="btn btn-primary" (click)="calcular()">Calcular</button>
+<p>Resultado: {{ resultado }}</p>

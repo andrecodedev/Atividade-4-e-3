@@ -1,0 +1,20 @@
+<h1>Exemplo Reactive Forms</h1>
+<form [formGroup]="form" (ngSubmit)="onSubmit()">
+    <div>
+        <label class="form-label" for="nome">Nome:</label>
+        <input class="form-control" type="text" formControlName="nome">
+        <div *ngIf="form.get('nome')?.invalid && form.get('nome')?.touched" class="alert alert-danger">
+            O nome é obrigatório.
+        </div>
+    </div>
+    <div>
+        <label class="form-label" for="email">Email:</label>
+        <input class="form-control" type="email" formControlName="email">
+        <div *ngIf="form.get('email')?.invalid 
+        && form.get('email')?.touched" class="alert alert-danger">
+            <div *ngIf="form.get('email')?.getError('required')">E-mail é obrigatório</div>
+            <div *ngIf="form.get('email')?.getError('email')">E-mail não está no formato correto</div>
+        </div>
+    </div>
+    <button class="btn btn-primary" type="submit">Enviar</button>
+</form>

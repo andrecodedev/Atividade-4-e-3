@@ -1,0 +1,97 @@
+<div class="modal-header bg-dark text-white border-bottom border-secondary">
+    <h5 class="modal-title d-flex align-items-center">
+        <i class="bi bi-pencil-square me-2 text-warning"></i> Editar Aluno
+    </h5>
+    <button type="button" class="btn-close btn-close-white" aria-label="Close" (click)="activeModal.dismiss()"></button>
+</div>
+
+<form [formGroup]="formAluno" (ngSubmit)="onSubmit()">
+    <div class="modal-body bg-light">
+        <div *ngIf="mensagemErro" class="alert alert-danger d-flex align-items-center mb-3 py-2 border-start border-4 border-danger rounded-0" role="alert">
+            <i class="bi bi-exclamation-triangle-fill me-2 fs-5"></i>
+            <div>{{ mensagemErro }}</div>
+        </div>
+
+        <div class="card border-0 shadow-sm mb-4">
+            <div class="card-body">
+                <h6 class="card-title border-bottom pb-2 mb-3 text-secondary text-uppercase fw-semibold" style="font-size: 0.8rem; letter-spacing: 1px;">
+                    Dados Cadastrais
+                </h6>
+                <div class="row g-3">
+                    <div class="col-md-4">
+                        <label for="ra" class="form-label text-muted fw-medium small mb-1">RA (Registro Acadêmico)</label>
+                        <input id="ra" type="text" formControlName="ra" class="form-control fw-bold border-secondary bg-white text-dark shadow-none">
+                    </div>
+                    <div class="col-md-8">
+                        <label for="nome" class="form-label text-muted fw-medium small mb-1">Nome Completo</label>
+                        <input id="nome" type="text" formControlName="nome" class="form-control border-dark-subtle shadow-none">
+                        <div class="text-danger small mt-1" *ngIf="formAluno.get('nome')?.invalid && (formAluno.get('nome')?.dirty || formAluno.get('nome')?.touched)">
+                            <div *ngIf="formAluno.get('nome')?.getError('required')">O nome do aluno é obrigatório.</div>
+                            <div *ngIf="formAluno.get('nome')?.getError('minlength')">O nome deve conter pelo menos 2 caracteres.</div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <div class="card border-0 shadow-sm">
+            <div class="card-body">
+                <div class="d-flex justify-content-between align-items-center border-bottom pb-2 mb-3">
+                    <h6 class="card-title text-secondary text-uppercase fw-semibold mb-0" style="font-size: 0.8rem; letter-spacing: 1px;">
+                        Grade de Disciplinas
+                    </h6>
+                    <button type="button" class="btn btn-sm btn-outline-success d-flex align-items-center" (click)="addDisciplina()">
+                        <i class="bi bi-plus-lg me-1"></i> Nova Disciplina
+                    </button>
+                </div>
+
+                <div *ngIf="disciplinasFormArray.length === 0" class="alert alert-warning py-3 text-center mb-0 border-start border-4 border-warning rounded-0">
+                    <i class="bi bi-info-circle me-2 fs-5"></i> Este aluno não possui disciplinas vinculadas.
+                </div>
+
+                <div formArrayName="disciplinas" *ngIf="disciplinasFormArray.length > 0">
+                    <div class="table-responsive">
+                        <table class="table table-sm align-middle table-borderless mb-0">
+                            <thead>
+                                <tr class="text-muted small border-bottom" style="font-size: 0.75rem;">
+                                    <th style="width: 25%;">Código</th>
+                                    <th style="width: 40%;">Disciplina</th>
+                                    <th style="width: 30%;">Professor</th>
+                                    <th style="width: 5%;" class="text-center">Ações</th>
+                                </tr>
+                            </thead>
+                            <tbody>
+                                <tr *ngFor="let group of disciplinasFormArray.controls; let i = index" [formGroupName]="i" class="border-bottom border-light">
+                                    <td>
+                                        <input type="text" formControlName="codigo" class="form-control form-control-sm border-dark-subtle" placeholder="Ex: MAT101">
+                                    </td>
+                                    <td>
+                                        <input type="text" formControlName="nome" class="form-control form-control-sm border-dark-subtle" placeholder="Ex: Matemática">
+                                    </td>
+                                    <td>
+                                        <input type="text" formControlName="professor" class="form-control form-control-sm border-dark-subtle" placeholder="Ex: Prof. Carlos">
+                                    </td>
+                                    <td class="text-center">
+                                        <button type="button" class="btn btn-sm btn-link text-danger p-1" (click)="removeDisciplina(i)">
+                                            <i class="bi bi-trash-fill fs-5"></i>
+                                        </button>
+                                    </td>
+                                </tr>
+                            </tbody>
+                        </table>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+    
+    <div class="modal-footer bg-light border-top border-secondary-subtle">
+        <button type="button" class="btn btn-sm btn-outline-secondary px-3" [disabled]="salvando" (click)="activeModal.dismiss()">
+            Cancelar
+        </button>
+        <button type="submit" class="btn btn-sm btn-dark px-4 d-flex align-items-center" [disabled]="formAluno.invalid || salvando">
+            <span *ngIf="salvando" class="spinner-border spinner-border-sm me-2" role="status" aria-hidden="true"></span>
+            <i class="bi bi-check-lg me-1" *ngIf="!salvando"></i> Salvar Alterações
+        </button>
+    </div>
+</form>
